@@ -1,0 +1,1 @@
+Couldn't find the requested file /public/whisper/whisper-helpers.js in whisper-web-transcriber.

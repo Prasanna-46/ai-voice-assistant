@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🧠 AI Voice Assistant
 
-## Getting Started
+Your very own offline-first voice assistant powered by Whisper WASM and OpenAI!
 
-First, run the development server:
+---
+
+## 🎬 Demo
+
+Watch the demo video: [AI\_Voice\_Assistant.mov](./AI_Voice_Assistant.mov)
+
+---
+
+## ✨ Features
+
+* 🎤 Voice input using your microphone (MediaRecorder API)
+* 🧠 Local speech-to-text using Whisper (with OpenAI Whisper API fallback)
+* 💬 Natural language responses from OpenAI Chat Completion (gpt-3.5-turbo)
+* 🔊 Offline speech synthesis via the Web Speech API
+* ⚙️ Offline-ready after initial load (PWA enabled)
+
+---
+
+## 🔧 Tech Stack
+
+* [Next.js](https://nextjs.org/) with TypeScript
+* Web Workers for background STT and TTS
+* Whisper WASM (or OpenAI Whisper API)
+* OpenAI Chat Completion API
+* Web Speech API (native TTS)
+* TailwindCSS (optional styling framework)
+
+---
+
+## 🚀 Getting Started
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/your-username/ai-voice-assistant.git
+cd ai-voice-assistant
+
+# 2. Install dependencies
+npm install
+
+# 3. Add your OpenAI API key
+# Create .env.local file and add:
+OPENAI_API_KEY=your_key_here
+
+# 4. Run the app
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🗂️ Project Structure
 
-## Learn More
+```
+public/
+  whisper/         # WASM and Whisper model files
+  tts/             # (Optional) local TTS models
 
-To learn more about Next.js, take a look at the following resources:
+pages/
+  api/chat.ts        # Handles ChatGPT responses
+  api/transcribe.ts  # (Optional) Whisper transcription endpoint
+  index.tsx          # Main frontend UI
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📈 Performance Goals
 
-## Deploy on Vercel
+* ⏱️ Roundtrip (STT → GPT → TTS) under 1.2s on a strong connection
+* 📴 Local caching for models (WASM + audio)
+* 🪄 Seamless offline experience after first load
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📩 Contact
+
+Created by **Prasanna L.**
+📧 [prasannal14.04@gmail.com](mailto:prasannal14.04@gmail.com)
+
+---
+
+> 🚧 This is a student project. Contributions are welcome!
